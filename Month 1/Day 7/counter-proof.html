@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Proof</title>
+
+    <style>
+        body {
+            background-color: #f2f2f2;
+            font-family: Arial;
+        }
+        .counter {
+            width: 300px;
+            background-color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 50px auto;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        #Counter {
+            font-size: 24px;
+            font-weight: bold;
+            font-style: italic;
+        }
+        #countNum {
+            font-size: 24px;
+            font-style: oblique;
+            font-weight: bold;
+        }
+        #plusBtn {
+            background-color: white;
+            color: black;
+            padding: 5px 10px;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+        #plusBtn:hover {
+            cursor: pointer;
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);;
+        }
+        #minusBtn {
+            background-color: grey;
+            color: black;
+            padding: 5px 10px;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+        #minusBtn:hover {
+            cursor: pointer;
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);;
+        }
+        #resetBtn {
+            background-color: red;
+            color: black;
+            padding: 5px 10px;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+        #resetBtn:hover {
+            cursor: pointer;
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="counter">
+        <h2 id="Counter">Online Counter</h2>
+        <h3 id="countNum">0</h2>
+        <button id="plusBtn">+</button>
+        <button id="minusBtn">-</button>
+        <button id="resetBtn">Reset</button>
+    </div>
+
+    <script>
+        let count = 0;
+        let countNum = document.getElementById("countNum");
+        let plusBtn = document.getElementById("plusBtn");
+        let minusBtn = document.getElementById("minusBtn");
+        let resetBtn = document.getElementById("resetBtn");
+
+        plusBtn.addEventListener("click", () => {
+            count = count + 1;
+            countNum.textContent = count;
+        });
+
+        minusBtn.addEventListener("click", () => {
+            if (count > 0) {
+                count = count - 1;
+                countNum.textContent = count;
+            };
+        });
+
+        resetBtn.addEventListener("click", () => {
+            count = 0;
+            countNum.textContent = count;
+        })
+    </script>
+</body>
+
+</html>

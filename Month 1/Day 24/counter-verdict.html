@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+</head>
+
+<body>
+    <h1 id="countNum">0</h1>
+    <button id="plusBtn">+</button>
+    <button id="minusBtn">-</button>
+    <button id="ResetBtn">Reset</button>
+
+    <script>
+        let count = 0;
+        let countNum = document.getElementById("countNum");
+        let plusBtn = document.getElementById("plusBtn");
+        let minusBtn = document.getElementById("minusBtn");
+        let ResetBtn = document.getElementById("ResetBtn");
+
+        plusBtn.addEventListener("click", () => {
+            count = count + 1;
+            countNum.textContent = count;
+        });
+        minusBtn.addEventListener("click", () => {
+            if (count > 0) {
+                count = count - 1;
+                countNum.textContent = count;
+            }
+        });
+        ResetBtn.addEventListener("click", () => {
+            count = 0;
+            countNum.textContent = count;
+        });
+    </script>
+</body>
+
+</html>

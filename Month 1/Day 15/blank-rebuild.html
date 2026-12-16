@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Web</title>
+</head>
+<body>
+    <input id="nameInput" type="text" placeholder="Enter a name">
+    <input id="emailInput" type="text" placeholder="Enter a email">
+    <button id="submitBtn">Submit</button>
+    <p id="showName"></p>
+    <p id="showEmail"></p>
+    <p id="errorMsg" style="color: red;"></p>
+
+    <script>
+
+        let nameInput = document.getElementById("nameInput");
+        let emailInput = document.getElementById("emailInput");
+        let submitBtn = document.getElementById("submitBtn");
+        let showName = document.getElementById("showName");
+        let showEmail = document.getElementById("showEmail");
+        let errorMsg = document.getElementById("errorMsg");
+
+        submitBtn.addEventListener("click", () => {
+            if (nameInput.value === "") {
+                errorMsg.textContent = "Please enter a name";
+            } else if (emailInput.value === "") {
+                errorMsg.textContent = "Please enter a email";
+            } else if (!emailInput.value.includes("@")) {
+                errorMsg.textContent = "Please enter a valid email";
+            } else {
+                errorMsg.textContent = "";
+                showName.textContent = "Name: " + nameInput.value;
+                showEmail.textContent = "Email: " + emailInput.value;
+            }
+        });
+
+        function enterKey(e) {
+            if (e.key === "Enter") submitBtn.click();
+        };
+
+        nameInput.addEventListener("keydown", enterKey);
+        emailInput.addEventListener("keydown", enterKey);
+
+    </script>
+</body>
+</html>

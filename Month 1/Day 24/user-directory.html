@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All in One</title>
+</head>
+
+<body>
+    <input id="nameInput" type="text" placeholder="Enter a name">
+    <input id="emailInput" type="text" placeholder="Enter an email">
+    <button id="addBtn">Add</button>
+    <p id="errorMsg" style="color: red;"></p>
+    <input id="searchInput" type="text" placeholder="Search by name">
+    <p id="loadingMsg"></p>
+    <ul id="userList"></ul>
+    <ul id="peopleList"></ul>
+
+    <script>
+
+        let users = [];
+        let people = JSON.parse(localStorage.getItem("people")) || [];
+        let nameInput = document.getElementById("nameInput");
+        let emailInput = document.getElementById("emailInput");
+        let addBtn = document.getElementById("addBtn");
+        let errorMsg = document.getElementById("errorMsg");
+        let searchInput = document.getElementById("searchInput");
+        let loadingMsg = document.getElementById("loadingMsg");
+        let userList = document.getElementById("userList");
+        let peopleList = document.getElementById("peopleList");
+
+        function renderUser(list) {
+            userList.innerHTML = "";
+            for (let i = 0; i < list.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = list[i].name + " - " + list[i].email;
+                userList.appendChild(li);
+            }
+        }
+
+        loadingMsg.textContent = "Loading.."
+
+        fetch("https://jsonplaceholder.typicode.com/users")
+            .then(response => {
+                if (!response.ok) throw new Error("Request Failed");
+                return response.json();
+            })
+            .then(data => {
+                users = data;
+                renderUser(users);
+                loadingMsg.textContent = "";
+            })
+            .catch(() => {
+                loadingMsg.textContent = "Could not load users";
+            });
+
+        searchInput.addEventListener("input", () => {
+            let text = searchInput.value.toLowerCase();
+            let result = users.filter(user => user.name.toLowerCase().includes(text));
+            renderUser(result);
+        })
+
+        function renderPeople() {
+            peopleList.innerHTML = "";
+            for (let i = 0; i < people.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = people[i].name + " - " + people[i].email;
+                peopleList.appendChild(li);
+            }
+        }
+
+        addBtn.addEventListener("click", () => {
+            if (nameInput.value === "") errorMsg.textContent = "Please enter a name";
+            else if (emailInput.value === "") errorMsg.textContent = "Please enter an email";
+            else if (!emailInput.value.includes("@")) errorMsg.textContent = "Please enter a valid email";
+            else {
+                errorMsg.textContent = "";
+                people.push({ name: nameInput.value, email: emailInput.value });
+                localStorage.setItem("people", JSON.stringify(people));
+                renderPeople();
+                nameInput.value = "";
+                emailInput.value = "";
+            }
+        })
+
+        function enterKey(e) {
+            if (e.key === "Enter") addBtn.click();
+        }
+
+        nameInput.addEventListener("keydown", enterKey);
+        emailInput.addEventListener("keydown", enterKey);
+
+        renderPeople();
+    </script>
+</body>
+
+</html>

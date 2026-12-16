@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loops + Arrays</title>
+</head>
+<body>
+    <ul id="fruitlist"></ul>
+    <script>
+
+        let fruits = ["apple", "mango", "banana", "orange", "grapes", "dragonfruit"];
+
+        for (let i = 0; i < fruits.length; i++) {
+            console.log(i + 1, fruits[i]);
+        }
+
+        let list = document.getElementById("fruitlist");
+
+        for (let i = 0; i < fruits.length; i++) {
+            let li = document.createElement("li");
+            li.textContent = (i + 1) + ". " + fruits[i].toUpperCase();
+            list.appendChild(li);
+        }
+    </script>
+</body>
+</html>

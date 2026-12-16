@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter</title>
+</head>
+
+<body>
+    <script>
+        let products = [
+            { name: "Shoes", price: 999 },
+            { name: "Bag", price: 1499 },
+            { name: "Watch", price: 1999 },
+            { name: "Cap", price: 499 }
+        ]
+
+        let cheap = products.filter(product => product.price < 1000);
+        console.log(cheap);
+
+        let users = [
+            { name: "Leanne Graham", email: "leanne@gmail.com" },
+            { name: "Ervin Howell", email: "ervin@gmail.com" },
+            { name: "Clementine Bauch", email: "clementine@gmail.com" }
+        ];
+
+        let text = "le";
+        let result = users.filter(user => user.name.toLowerCase().includes(text));
+        console.log(result);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Todo</title>
+</head>
+<body>
+    <input id="taskInput" type="text" placeholder="type a task">
+    <button id="showBtn">Show</button>
+    <p id="output"></p>
+
+    <script>
+
+        let taskInput = document.getElementById("taskInput");
+        let showBtn = document.getElementById("showBtn");
+        let output = document.getElementById("output");
+
+        showBtn.addEventListener("click", () => {
+            output.textContent = taskInput.value;
+            taskInput.value = "";
+        });
+    </script>
+</body>
+</html>

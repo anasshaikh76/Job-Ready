@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blank Render Task</title>
+</head>
+<body>
+    <input id="taskInput" type="text" placeholder="Enter a task..">
+    <button id="addBtn">Add</button>
+    <ul id="taskList"></ul>
+
+    <script>
+
+        let tasks = ["Wake up", "Study JS"];
+
+        let taskList = document.getElementById("taskList");
+
+        function renderTasks() {
+            taskList.innerHTML = "";
+            for (let i = 0; i < tasks.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = tasks[i];
+                taskList.appendChild(li);
+            }
+        }
+        renderTasks();
+
+        let taskInput = document.getElementById("taskInput");
+        let addBtn = document.getElementById("addBtn");
+        
+        addBtn.addEventListener("click", () => {
+            tasks.push(taskInput.value);
+            renderTasks();
+            taskInput.value = "";
+        });
+
+        taskInput.addEventListener("keydown", function(e)  {
+            if (e.key === "Enter") {
+                addBtn.click();
+            }
+        })
+    </script>
+</body>
+</html>

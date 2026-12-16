@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Card</title>
+</head>
+<body>
+
+    <style>
+        .user-card {
+            border: 1px solid #dddddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            width: 300px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+    </style>
+    <h1>Our Users</h1>
+    <p id="userCount"></p>
+    <div id="userCard"></div>
+
+    <script>
+
+        let userCount = document.getElementById("userCount");
+        let userCard = document.getElementById("userCard");
+
+        fetch("https://jsonplaceholder.typicode.com/users")
+            .then(response => response.json())
+            .then(data => {
+                userCount.textContent = "Total users: " + data.length;
+
+                for (let i = 0; i < data.length; i++) {
+                    let card = document.createElement("div");
+                    card.classList.add("user-card");
+                    let nameText = document.createElement("h3");
+                    let emailText = document.createElement("p");
+
+                    nameText.textContent = data[i].name;
+                    emailText.textContent = data[i].email;
+
+                    card.appendChild(nameText);
+                    card.appendChild(emailText);
+                    userCard.appendChild(card);
+                }
+            });
+    </script>
+</body>
+</html>

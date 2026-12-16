@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>loops-blank</title>
+</head>
+<body>
+    <ul id="fruitlist"></ul>
+
+    <script>
+
+        let fruits = ["mango", "apple", "banana", "kiwi", "dragonfruit", "orange"];
+
+        for (let i = 0; i < fruits.length; i++) {
+            console.log(i + 1, fruits[i]);
+        };
+
+        let list = document.getElementById("fruitlist");
+
+        for (let i = 0; i < fruits.length; i++) {
+            let li = document.createElement("li");
+            li.textContent = (i + 1) + ". " + fruits[i].charAt(0).toUpperCase() + fruits[i].slice(1).toLowerCase();
+            list.appendChild(li);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All in One</title>
+</head>
+<body>
+    <input id="nameInput" type="text" placeholder="Enter a name">
+    <input id="emailInput" type="text" placeholder="Enter a email">
+    <button id="submitBtn">Submit</button>
+    <input id="searchInput" type="text" placeholder="Search by input">
+    <p id="errorMsg" style="color: red;"></p>
+    <p id="loadingMsg"></p>
+    <ul id="peopleList"></ul>
+    <ul id="userList"></ul>
+
+    <script>
+
+        let users = [];
+        let people = JSON.parse(localStorage.getItem("people")) || [];
+
+        let nameInput = document.getElementById("nameInput");
+        let emailInput = document.getElementById("emailInput");
+        let submitBtn = document.getElementById("submitBtn");
+        let searchInput = document.getElementById("searchInput");
+        let errorMsg = document.getElementById("errorMsg");
+        let loadingMsg = document.getElementById("loadingMsg");
+        let peopleList = document.getElementById("peopleList");
+        let userList = document.getElementById("userList");
+
+        let editIndex = null;
+
+        function renderPeople() {
+            peopleList.innerHTML = "";
+            for (let i = 0; i < people.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = people[i].name + " - " + people[i].email;
+
+                let deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.addEventListener("click",()=> {
+                    people.splice(i, 1);
+                    localStorage.setItem("people", JSON.stringify(people));
+                    renderPeople();
+                })
+
+                let editBtn = document.createElement("button");
+                editBtn.textContent = "Edit";
+                editBtn.addEventListener("click", ()=> {
+                    nameInput.value = people[i].name;
+                    emailInput.value = people[i].email;
+                    editIndex = i;
+                    submitBtn.textContent = "Update";
+                })
+                li.appendChild(deleteBtn);
+                li.appendChild(editBtn);
+                peopleList.appendChild(li);
+            }
+        }
+        renderPeople();
+
+        function renderUser(list) {
+            userList.innerHTML = "";
+            for (let i = 0; i < list.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = list[i].name + " - " + list[i].email;
+                userList.appendChild(li);
+            }
+        }
+
+        submitBtn.addEventListener("click", ()=> {
+            if (nameInput.value === "") errorMsg.textContent = "Please enter a name";
+            else if (emailInput.value === "") errorMsg.textContent = "Please enter an email";
+            else if (!emailInput.value.includes("@")) errorMsg.textContent = "Please enter a valid email";
+            else {
+                errorMsg.textContent = "";
+                if (editIndex === null) {
+                    people.push({name: nameInput.value, email: emailInput.value});
+                } else {
+                    people[editIndex] = {name: nameInput.value, email: emailInput.value};
+                    editIndex = null;
+                    submitBtn.textContent = "Submit";
+                }
+                localStorage.setItem("people", JSON.stringify(people));
+                renderPeople();
+                nameInput.value = "";
+                emailInput.value = "";
+            }
+        });
+
+        loadingMsg.style.color = "grey";
+        loadingMsg.textContent = "Loading..."
+
+        fetch("https://jsonplaceholder.typicode.com/users")
+            .then(response => {
+                if (!response.ok) throw new Error("request failed");
+                return response.json();
+            })
+            .then(data => {
+                users = data;
+                renderUser(users);
+                loadingMsg.textContent = "";
+            })
+            .catch(()=> {
+                loadingMsg.style.color = "red";
+                loadingMsg.textContent = "Failed to load users";
+            })
+
+        searchInput.addEventListener("input", ()=> {
+            let text = searchInput.value.toLowerCase();
+            let result = users.filter(u => u.name.toLowerCase().includes(text));
+            renderUser(result);
+        })
+
+        function enterKey(e) {
+            if (e.key === "Enter") submitBtn.click();
+        }
+
+        nameInput.addEventListener("keydown", enterKey);
+        emailInput.addEventListener("keydown", enterKey);
+    </script>
+</body>
+</html>

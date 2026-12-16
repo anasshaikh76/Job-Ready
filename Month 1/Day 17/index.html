@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blank Form</title>
+</head>
+<body>
+    <input id="nameInput" type="text" placeholder="Enter a name">
+    <input id="emailInput" type="text" placeholder="Enter a email">
+    <button id="submitBtn">Submit</button>
+    <p id="errorMsg" style="color: red;"></p>
+    <ul id="peopleList"></ul>
+
+    <script>
+
+        let nameInput = document.getElementById("nameInput");
+        let emailInput = document.getElementById("emailInput");
+        let submitBtn = document.getElementById("submitBtn");
+        let errorMsg = document.getElementById("errorMsg");
+
+        let people = JSON.parse(localStorage.getItem("people")) || [];
+        let peopleList = document.getElementById("peopleList");
+
+        function renderPeople() {
+            peopleList.innerHTML = "";
+            for (let i = 0; i < people.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = "Name: " + people[i].name + " - " + "Email: " + people[i].email;
+                peopleList.appendChild(li);
+            }
+        };
+
+        renderPeople();
+
+        submitBtn.addEventListener("click", ()=> {
+            if (nameInput.value === "") errorMsg.textContent = "Please enter a name";
+            else if (emailInput.value === "") errorMsg.textContent = "Please enter a email";
+            else if (!emailInput.value.includes("@")) errorMsg.textContent = "Please enter a valid email address";
+            else {
+                errorMsg.textContent = "";
+                people.push({ name: nameInput.value, email: emailInput.value});
+                localStorage.setItem("people", JSON.stringify(people));
+                renderPeople();
+                nameInput.value = "";
+                emailInput.value = "";
+            }
+        });
+
+        function enterKey(e) {
+            if (e.key === "Enter") submitBtn.click();
+        };
+
+        nameInput.addEventListener("keydown", enterKey);
+        emailInput.addEventListener("keydown", enterKey);
+
+    </script>
+</body>
+</html>

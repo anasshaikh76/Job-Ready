@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Blanks</title>
+</head>
+<body>
+    <ul id="productList"></ul>
+    <h3 id="totalPrice">Total: </h1>
+
+    <script>
+        let products = [
+            {name: "Pen", price: 49},
+            {name: "Notebook", price: 149},
+            {name: "Bottle", price: 299}
+        ];
+
+        let productList = document.getElementById("productList");
+
+        for (let i = 0; i < products.length; i++) {
+            let li = document.createElement("li");
+            li.textContent = products[i].name + " - $" + products[i].price;
+            productList.appendChild(li);
+        }
+
+        let totalPrice = document.getElementById("totalPrice");
+
+        function Total() {
+            let total = 0;
+            for (let i = 0; i < products.length; i++) {
+                total = total + products[i].price;
+            }
+            return total;
+        }
+
+        totalPrice.textContent = "Total: " + " - $" + Total();
+    </script>
+</body>
+</html>

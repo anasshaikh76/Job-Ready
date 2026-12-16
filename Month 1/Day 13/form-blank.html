@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Blank</title>
+</head>
+<body>
+    <input id="nameInput" type="text" placeholder="Enter your name">
+    <input id="emailInput" type="text" placeholder="Enter your email">
+    <button id="submitBtn">Submit</button>
+    <p id="showName"></p>
+    <p id="showEmail"></p>
+
+    <script>
+
+        let nameInput = document.getElementById("nameInput");
+        let emailInput = document.getElementById("emailInput");
+        let submitBtn = document.getElementById("submitBtn");
+        let showName = document.getElementById("showName");
+        let showEmail = document.getElementById("showEmail");
+
+        submitBtn.addEventListener("click", () => {
+            showName.textContent = "Name: " + nameInput.value;
+            showEmail.textContent = "Email: " + emailInput.value;
+        });
+
+        function enterKey(e) {
+            if (e.key === "Enter") submitBtn.click();
+        };
+
+        nameInput.addEventListener("keydown", enterKey);
+        emailInput.addEventListener("keydown", enterKey);
+    </script>
+</body>
+</html>

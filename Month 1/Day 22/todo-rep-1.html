@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo</title>
+</head>
+<body>
+    <input id="taskInput" type="text" placeholder="Enter a task">
+    <button id="submitBtn">Submit</button>
+    <ul id="taskList"></ul>
+
+    <script>
+        let tasks = [];
+        let taskInput = document.getElementById("taskInput");
+        let submitBtn = document.getElementById("submitBtn");
+        let taskList = document.getElementById("taskList");
+
+        function renderPeople() {
+            taskList.innerHTML = "";
+            for (let i = 0; i < tasks.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = tasks[i];
+
+                let deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.addEventListener("click", ()=> {
+                    tasks.splice(i, 1);
+                    renderPeople();
+                });
+
+                li.appendChild(deleteBtn);
+                taskList.appendChild(li);
+            }
+        }
+
+        submitBtn.addEventListener("click", ()=> {
+            tasks.push(taskInput.value);
+            renderPeople();
+            taskInput.value = "";
+        });
+
+        taskInput.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") submitBtn.click();
+        });
+    </script>
+</body>
+</html>

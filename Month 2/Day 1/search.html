@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search</title>
+</head>
+<body>
+    <input id="searchInput" type="text" placeholder="Search by input">
+    <ul id="userList"></ul>
+
+    <script>
+        let users = [
+            { name: "Leanne Graham", email: "leanne@gmail.com" },
+            { name: "Ervin Howell", email: "ervin@gmail.com" },
+            { name: "Clementine Bauch", email: "clementine@gmail.com" },
+            { name: "Glenna Reichert", email: "glenna@gmail.com" }
+        ];
+
+        let searchInput = document.getElementById("searchInput");
+        let userList = document.getElementById("userList");
+
+        function renderUser(list) {
+            userList.innerHTML = "";
+            for (let i = 0; i < list.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = list[i].name + " - " + list[i].email;
+                userList.appendChild(li);
+            }
+        }
+
+        searchInput.addEventListener("input", ()=> {
+            let text = searchInput.value.toLowerCase();
+            let result = users.filter(user => user.name.toLowerCase().includes(text));
+            renderUser(result);
+        });
+
+        renderUser(users);
+    </script>
+</body>
+</html>

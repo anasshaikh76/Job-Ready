@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object</title>
+</head>
+
+<body>
+    <ul id="productList"></ul>
+
+    <script>
+        let products = [
+            { name: "Pen", price: 49 },
+            { name: "Notebook", price: 149 },
+            { name: "Bottle", price: 299 }
+        ];
+
+        let productList = document.getElementById("productList");
+
+        for (let i = 0; i < products.length; i++) {
+            let li = document.createElement("li");
+            li.textContent = products[i].name + " -$" + products[i].price;
+            productList.appendChild(li);
+        }
+    </script>
+</body>
+
+</html>

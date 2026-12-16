@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 1</title>
+</head>
+<body>
+    <h1>Hello Boss</h1>
+    <h2 id="countText">0</h2>
+    <button id="plusBtn">+</button>
+    <button id="minusBtn">-</button>
+    <script>
+        console.log("It Worked");
+        let score = 0;
+        score = score + 5;
+        console.log(score);
+        console.log(score + 15);
+        score = score + 15;
+        console.log(score);
+
+        let count = 0;
+        let countText = document.getElementById("countText");
+        let plusBtn = document.getElementById("plusBtn");
+
+        plusBtn.addEventListener("click", function() {
+            count = count + 1;
+            countText.textContent = count;
+        });
+
+        let minusBtn = document.getElementById("minusBtn");
+
+        minusBtn.addEventListener("click", function() {
+            if (count > 1) {
+                count = count - 1;
+                countText.textContent = count;
+            };
+        });
+    </script>
+</body>
+</html>

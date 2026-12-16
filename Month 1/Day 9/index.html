@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item List</title>
+</head>
+<body>
+    <ul id="itemlist"></ul>
+
+    <script>
+        let items = ["Wake up", "Study JS", "Exercise", "Read"];
+
+        let itemlist = document.getElementById("itemlist");
+
+        for (let i = 0; i < items.length; i++) {
+            let li = document.createElement("li");
+            li.textContent = items[i];
+            itemlist.appendChild(li);
+        }
+    </script>
+</body>
+</html>

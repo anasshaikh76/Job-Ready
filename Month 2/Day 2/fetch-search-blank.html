@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Search</title>
+</head>
+<body>
+    <input id="searchInput" type="text" placeholder="Search by input">
+    <p id="loadingMsg"></p>
+    <ul id="userList"></ul>
+
+    <script>
+        let users = [];
+        let searchInput = document.getElementById("searchInput");
+        let loadingMsg = document.getElementById("loadingMsg");
+        let userList = document.getElementById("userList");
+
+        searchInput.addEventListener("input", ()=> {
+            let text = searchInput.value.toLowerCase();
+            let result = users.filter(u => u.name.toLowerCase().includes(text));
+            renderUsers(result);
+        });
+
+        function renderUsers(list) {
+            userList.innerHTML = "";
+            for (let i = 0; i < list.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = list[i].name + " - " + list[i].email;
+                userList.appendChild(li);
+            }
+        }
+
+        loadingMsg.style.color = "gray";
+        loadingMsg.textContent = "Loading..."
+
+        fetch("https://jsonplaceholder.typicode.com/users")
+            .then(response => {
+                if (!response.ok) throw new Error("Request Failed");
+                return response.json();
+            })
+            .then(data => {
+                users = data;
+                renderUsers(users);
+                loadingMsg.textContent = "";
+            })
+            .catch(()=> {
+                loadingMsg.style.color = "red";
+                loadingMsg.textContent = "Could not load users";
+            });
+    </script>
+</body>
+</html>

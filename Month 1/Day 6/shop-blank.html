@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shop</title>
+    <style>
+        body {
+            background-color: #f2f2f2;
+            font-family: Arial;
+        }
+        .card {
+            background-color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 50px auto;
+            border: none;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        #totalText {
+            font-weight: bolder;
+            font-size: 24px;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>My Shop</h2>
+        <ul id="productList"></ul>
+        <p id="totalText">Total:</p>
+    </div>
+
+    <script>
+        let products = [
+            {name: "Shoes", price: 999},
+            {name: "Shirt", price: 1499},
+            {name: "Pants", price: 1999}
+        ];
+
+        let productList = document.getElementById("productList");
+
+        for (let i = 0; i < products.length; i++) {
+            let li = document.createElement("li");
+            li.textContent = products[i].name + " -$" + products[i].price;
+            productList.appendChild(li);
+        }
+
+        function totalPrice() {
+            let total = 0;
+            for (let i = 0; i < products.length; i++) {
+                total = total + products[i].price;
+            }
+            return total;
+        }
+
+        let totalText = document.getElementById("totalText");
+        totalText.textContent = "Total: " + totalPrice();
+    </script>
+</body>
+</html>

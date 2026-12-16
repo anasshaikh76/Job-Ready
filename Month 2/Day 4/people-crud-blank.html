@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input id="nameInput" type="text" placeholder="Enter a name">
+    <input id="emailInput" type="text" placeholder="Enter a email">
+    <button id="submitBtn">Submit</button>
+    <p id="errorMsg" style="color: red;"></p>
+    <ul id="peopleList"></ul>
+
+    <script>
+
+        let people = JSON.parse(localStorage.getItem("people")) || [];
+        
+        let nameInput = document.getElementById("nameInput");
+        let emailInput = document.getElementById("emailInput");
+        let submitBtn = document.getElementById("submitBtn");
+        let errorMsg = document.getElementById("errorMsg");
+        let peopleList = document.getElementById("peopleList");
+        let editIndex = null;
+
+        function renderPeople() {
+            peopleList.innerHTML = "";
+            for (let i = 0; i < people.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = people[i].name + " - " + people[i].email;
+
+                let deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.addEventListener("click", ()=> {
+                    people.splice(i, 1);
+                    localStorage.setItem("people", JSON.stringify(people));
+                    renderPeople();
+                })
+
+                let editBtn = document.createElement("button");
+                editBtn.textContent = "Edit";
+                editBtn.addEventListener("click", ()=> {
+                    nameInput.value = people[i].name;
+                    emailInput.value = people[i].email;
+                    editIndex = i;
+                    submitBtn.textContent = "Update";
+                })
+
+                li.appendChild(deleteBtn);
+                li.appendChild(editBtn);
+                peopleList.appendChild(li);
+            }
+        }
+        renderPeople();
+
+        submitBtn.addEventListener("click", () => {
+            if (nameInput.value === "") errorMsg.textContent = "Please enter a name";
+            else if (emailInput.value === "") errorMsg.textContent = "Please enter an email";
+            else if (!emailInput.value.includes("@")) errorMsg.textContent = "Please enter a valid email";
+            else {
+                errorMsg.textContent = "";
+                if (editIndex === null) {
+                    people.push({name: nameInput.value, email: emailInput.value});
+                } else {
+                    people[editIndex] = {name: nameInput.value, email: emailInput.value};
+                    editIndex = null;
+                    submitBtn.textContent = "Submit";
+                }
+                localStorage.setItem("people", JSON.stringify(people));
+                renderPeople();
+                nameInput.value = "";
+                emailInput.value = "";
+            }
+        })
+
+        function enterKey(e) {
+            if (e.key === "Enter") submitBtn.click();
+        }
+
+        nameInput.addEventListener("keydown", enterKey);
+        emailInput.addEventListener("keydown", enterKey);
+
+    </script>
+</body>
+
+</html>
