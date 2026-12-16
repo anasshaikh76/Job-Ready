@@ -1,0 +1,11 @@
+# Job-Ready
+
+My journey from blank page to AI Application Developer — one small block at a time.
+
+- **Month 1** — JavaScript foundations, proven from blank files: counter, todo, validated form, API list.
+- **Month 2** — modern frontend: live search, fetch with error handling, full CRUD with localStorage, Git and deployment.
+
+## Live app
+
+All in One — people CRUD + live user search:
+https://anasshaikh76.github.io/Job-Ready/Month%202/Day%204/all-in-one-cold.html
