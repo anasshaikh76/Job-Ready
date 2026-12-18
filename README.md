@@ -8,4 +8,4 @@ My journey from blank page to AI Application Developer — one small block at a 
 ## Live app
 
 All in One — people CRUD + live user search:
-https://anasshaikh76.github.io/Job-Ready/Month%202/Day%204/all-in-one-cold.html
+https://anasshaikh76.github.io/Job-Ready/Month%202/Day%204/all-in-one-cold.htmlg
