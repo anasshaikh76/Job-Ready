@@ -21,6 +21,11 @@
         a {
             color: #2563eb;
         }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
     </style>
 </head>
 <body>
@@ -30,6 +35,26 @@
         <h2>All in One</h2>
         <p>People CRUD with localStorage, beside live search over fetched users.</p>
         <a href="Month%202/Day%206/all-in-one-styled.html">Open the App</a>
+    </div>
+    <h2>My Projects</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>All in One</h3>
+            <p>CRUD + Live Search, Deployed.</p>
+            <a href="Month%202/Day%206/all-in-one-styled.html">Open</a>
+        </div>
+        <div class="card">
+            <h3>Todo</h3>
+            <p>Month 1 - add, delete, and repaint.</p>
+        </div>
+        <div class="card">
+            <h3>Counter</h3>
+            <p>Month 1 - State to display.</p>
+        </div>
+        <div class="card">
+            <h3>API List</h3>
+            <p>Month 1 - Fetch and render.</p>
+        </div>
     </div>
 </body>
 </html>
