@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="bg-gray-100 font-sans p-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <p class="text-sm text-gray-500">Total Sales</p>
+            <p class="text-2xl font-bold">Rs. 1,24,500</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <p class="text-sm text-gray-500">Orders</p>
+            <p class="text-2xl font-bold">342</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <p class="text-sm text-gray-500">Customers</p>
+            <p class="text-2xl font-bold">1,208</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <p class="text-sm text-gray-500">Products</p>
+            <p class="text-2xl font-bold">56</p>
+        </div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-xl p-5 mt-4">
+        <h2 class="text-xl font-bold mb-4">Weekly Sales</h2>
+        <div id="chart" class="flex items-end gap-2 h-48"></div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-xl p-5 mt-4">
+        <h2 class="text-xl font-bold mb-4">Recent Orders</h2>
+        <ul id="orderList" class="list-none p-0"></ul>
+    </div>
+
+    <script>
+        let weeklySales = [42, 68, 55, 80, 64, 92, 75]; // Mon..Sun, thousands
+
+        let chart = document.getElementById("chart");
+        let max = Math.max(...weeklySales);
+        for (let i = 0; i < weeklySales.length; i++) {
+            let bar = document.createElement("div");
+            bar.className = "bg-blue-600 rounded-t-lg flex-1";
+            bar.style.height = (weeklySales[i] / max * 100) + "%";
+            chart.appendChild(bar);
+        }
+
+        let orders = [
+            { id: "ORD-101", customer: "Aarav", amount: 1999, status: "Delivered" },
+            { id: "ORD-102", customer: "Meera", amount: 3499, status: "Pending" },
+            { id: "ORD-103", customer: "Kabir", amount: 899, status: "Delivered" },
+            { id: "ORD-104", customer: "Zoya", amount: 2499, status: "Cancelled" }
+        ];
+
+        let orderList = document.getElementById("orderList");
+        for (let i = 0; i < orders.length; i++) {
+            let li = document.createElement("li");
+            li.className = "flex justify-between items-center gap-2 p-2 border border-gray-100 rounded-lg mb-2";
+            li.textContent = orders[i].id + " - " + orders[i].customer + " - Rs. " + orders[i].amount;
+
+            let badge = document.createElement("span");
+            badge.textContent = orders[i].status;
+            badge.className = "rounded-full px-3 py-1 text-sm" +
+                (orders[i].status === "Delivered" ? "bg-green-100 text-green-700" :
+                    orders[i].status === "Pending" ? "bg-yellow-100 text-yellow-700" :
+                        "bg-red-100 text-red-700");
+            
+            li.appendChild(badge);
+            orderList.appendChild(li);
+        }
+
+    </script>
+</body>
+
+</html>
