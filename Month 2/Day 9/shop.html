@@ -59,9 +59,8 @@
 
         function renderCart() {
             cartList.innerHTML = "";
-            let total = 0;
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
             for (let i = 0; i < cart.length; i++) {
-                total = total + cart[i].price;
                 let li = document.createElement("li");
                 li.className = "flex justify-between items-center gap-2 p-2 bg-white border border-gray-200 rounded-lg mb-2";
                 li.textContent = cart[i].name + " - Rs. " + cart[i].price;
