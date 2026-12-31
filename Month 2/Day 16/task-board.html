@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Board</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body class="bg-gray-200 font-sans p-5">
+    <h1 class="text-4xl font-bold text-center">Task Board</h1>
+    <button id="allBtn" class="bg-blue-600 text-white rounded-xl p-2">All Button</button>
+    <button id="doneBtn" class="bg-blue-600 text-white rounded-xl p-2">Done Tasks</button>
+    <button id="pendingBtn" class="bg-blue-600 text-white rounded-xl p-2">Pending Tasks</button>
+    <div id="taskGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+    <script>
+        let tasks = [];
+
+        let taskGrid = document.getElementById("taskGrid");
+        let doneBtn = document.getElementById("doneBtn");
+        let allBtn = document.getElementById("allBtn");
+        let pendingBtn = document.getElementById("pendingBtn");
+
+        function renderTasks(list) {
+            taskGrid.innerHTML = list.map(task => `
+                <div class="bg-white border border-gray-200 rounded-xl p-5">
+                    <p class="text-xl font-bold">${task.title}</p>
+                    <p class="text-sm text-gray-500">${task.id}</p>
+                    <span class="text-sm rounded-full px-3 py-1 ${task.completed ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-700"}">${task.completed ? "Done" : "Pending"}</span>
+                </div>
+            `).join("");
+        }
+
+        async function loadTasks() {
+            try {
+                let response = await fetch("https://jsonplaceholder.typicode.com/todos");
+                if (!response.ok) throw new Error("Request failed");
+                let data = await response.json();
+                tasks = data.slice(0, 12);
+                renderTasks(tasks);
+            } catch {
+                taskGrid.innerHTML = "<p>Failed to load Comments</p>";
+            }
+        }
+        loadTasks();
+
+        allBtn.addEventListener("click", () => {
+            let allTasks = tasks.filter(t => t.title);
+            renderTasks(tasks);
+        })
+        doneBtn.addEventListener("click", () => {
+            let doneTasks = tasks.filter(t => t.completed);
+            renderTasks(doneTasks);
+        })
+        pendingBtn.addEventListener("click", () => {
+            let pendingTasks = tasks.filter(t => !t.completed);
+            renderTasks(pendingTasks);
+        })
+    </script>
+</body>
+</html>
