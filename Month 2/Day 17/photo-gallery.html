@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body class="bg-gray-200 font-sans p-5">
+    <h1 class="text-4xl font-bold text-center">Photo Gallery</h1>
+    <input id="searchId" type="text" placeholder="Enter an id to search pic..." class="bg-white border border-gray-200 rounded-xl w-full mb-3 px-3 py-1">
+    <div id="photoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+    <script>
+        let photos = [];
+
+        let photoGrid = document.getElementById("photoGrid");
+        let searchId = document.getElementById("searchId");
+
+        function renderPhotos(list) {
+            photoGrid.innerHTML = list.map(photo => `
+                <div class="bg-white border border-gray-200 rounded-xl p-5">
+                    <img src="${photo.thumbnailUrl}" class="w-full rounded-xl"></img>
+                    <p class="text-xl font-bold">${photo.title}</p>
+                    <p class="text-sm text-gray-500">${photo.id}</p>
+                </div>
+            `).join("");
+        }
+
+        async function loadPhotos() {
+            try {
+                let response = await fetch("https://jsonplaceholder.typicode.com/photos");
+                if (!response.ok) throw new Error("Request failed");
+                let data = await response.json();
+                photos = data.slice(0, 12);
+                renderPhotos(photos);
+            } catch {
+                photoGrid.innerHTML = "<p>Failed to load Photos</p>";
+            }
+        }
+        loadPhotos();
+
+        searchId.addEventListener("input", () => {
+            let id = searchId.value;
+            let search = photos.filter(p => String(p.id).includes(id));
+            renderPhotos(search)
+        })
+    </script>
+</body>
+</html>
