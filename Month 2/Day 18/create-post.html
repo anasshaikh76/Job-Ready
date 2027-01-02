@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-200 font-sans p-5">
+    <h1 class="text-4xl font-bold text-center">Create Post</h1>
+    <form id="postForm" class="bg-white border border-gray-200 rounded-xl p-5">
+        <input id="titleInput" type="text" placeholder="Post Title...">
+        <textarea id="bodyInput" placeholder="Write something..."></textarea>
+        <button type="submit" id="createBtn">Create Post</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+
+        let createdPost = [];
+
+        let postForm = document.getElementById("postForm");
+        let titleInput = document.getElementById("titleInput");
+        let bodyInput = document.getElementById("bodyInput");
+        let result = document.getElementById("result");
+        let createBtn = document.getElementById("createBtn");
+
+        postForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            let titleText = titleInput.value.trim();
+            let bodyText = bodyInput.value.trim();
+            if (titleText === "" || bodyText === "") {
+                result.innerHTML = "<p class=\"text-red-600\">Fill both fields</p>";
+                return;
+            }
+            createBtn.textContent = "Creating...";
+            createBtn.disabled = true;
+            try {
+                let response = await fetch("https://jsonplaceholder.typicode.com/posts", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ title: titleText, body: bodyText, userId: 1 })
+                });
+                if (!response.ok) throw new Error("Request failed");
+                let data = await response.json();
+                createdPost.push(data);
+                result.innerHTML = createdPost.map(post => `
+                <div class="bg-white border border-gray-200 rounded-xl p-5 mt-4">
+                        <p class="text-sm text-gray-500">Created #${post.id}</p>
+                        <p class="text-xl font-bold">${post.title}</p>
+                        <p>${post.body}</p>
+                    </div>
+                `).join("");
+                createBtn.textContent = "Create Post";
+                createBtn.disabled = false;
+
+            } catch {
+                result.innerHTML = "<p>Failed to create Post</p>";
+                createBtn.textContent = "Create Post";
+                createBtn.disabled = false;
+            }
+
+        })
+    </script>
+</body>
+
+</html>
